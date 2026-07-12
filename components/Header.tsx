@@ -17,7 +17,7 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 animate-slide-down border-b border-slate-100 bg-white/90 backdrop-blur-md">
       <div className="container-site flex h-24 items-center justify-between">
         <Logo />
 

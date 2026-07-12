@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { IMG } from "@/lib/images";
 import { MapIcon, ClockIcon, ArrowRightIcon } from "@/components/Icons";
 
@@ -24,7 +25,7 @@ export default function ContactPage() {
 
       <section className="bg-brand-cream py-16 sm:py-20">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-          <div>
+          <Reveal direction="right">
             <h2 className="heading-lg">Get in Touch</h2>
             <p className="mt-4 text-lg text-slate-500">
               Every message goes straight to our team. For shipment pricing, the
@@ -69,11 +70,11 @@ export default function ContactPage() {
                 <ArrowRightIcon className="h-6 w-6 shrink-0 text-brand-gold-light" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={150}>
             <ContactForm />
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CtaBanner from "@/components/CtaBanner";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { IMG } from "@/lib/images";
 import { ClockIcon, ShieldIcon, HeadsetIcon, MapIcon } from "@/components/Icons";
 
@@ -48,7 +49,7 @@ export default function AboutPage() {
       {/* Story */}
       <section className="py-28">
         <div className="container-site grid items-center gap-16 lg:grid-cols-2">
-          <div>
+          <Reveal direction="right">
             <span className="section-label">Our Story</span>
             <h2 className="heading-xl">Logistics with a Personal Standard</h2>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-500">
@@ -69,10 +70,10 @@ export default function AboutPage() {
                 who&rsquo;s handling it.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Photo stack + glance card */}
-          <div className="relative">
+          <Reveal direction="left" delay={150} className="relative">
             <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-card-hover">
               <Image
                 src={IMG.freightTruck}
@@ -105,22 +106,22 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="absolute -bottom-5 -right-5 -z-10 h-full w-full rounded-3xl bg-brand-gold/20" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Values */}
       <section className="bg-brand-cream py-28">
         <div className="container-site">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="section-label">Our Values</span>
             <h2 className="heading-xl">What We Stand For</h2>
-          </div>
+          </Reveal>
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
+            {values.map((v, i) => (
+              <Reveal key={v.title} delay={i * 120} className="h-full">
               <div
-                key={v.title}
-                className="group rounded-3xl bg-white p-8 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover"
+                className="group h-full rounded-3xl bg-white p-8 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover"
               >
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-gold/15 text-brand-gold transition-colors group-hover:bg-brand-gold group-hover:text-brand-navy">
                   <v.icon />
@@ -128,6 +129,7 @@ export default function AboutPage() {
                 <h3 className="mt-5 font-display text-lg font-bold text-brand-navy">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">{v.desc}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -136,7 +138,7 @@ export default function AboutPage() {
       {/* Promise band */}
       <section className="py-28">
         <div className="container-site">
-          <div className="relative overflow-hidden rounded-3xl">
+          <Reveal className="relative overflow-hidden rounded-3xl">
             <Image
               src={IMG.heroTruck}
               alt=""
@@ -155,7 +157,7 @@ export default function AboutPage() {
                 The Mable Logistics Promise
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

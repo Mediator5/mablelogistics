@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import QuoteForm from "@/components/QuoteForm";
+import Reveal from "@/components/Reveal";
 import { IMG } from "@/lib/images";
 import { ClockIcon, ShieldIcon, HeadsetIcon } from "@/components/Icons";
 
@@ -20,7 +21,7 @@ export default function QuotePage() {
   return (
     <section className="bg-brand-cream py-16 sm:py-20">
       <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <div className="lg:pt-8">
+        <Reveal direction="right" className="lg:pt-8">
           <span className="section-label">Free Quote</span>
           <h1 className="heading-xl">Get Your Shipment Moving</h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-500">
@@ -60,13 +61,15 @@ export default function QuotePage() {
               general questions — we route every inquiry straight to our team.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div>
-          <QuoteForm />
+          <Reveal delay={150}>
+            <QuoteForm />
+          </Reveal>
 
           {/* FAQ */}
-          <div className="mt-10">
+          <Reveal className="mt-10">
             <h2 className="font-display text-xl font-bold text-brand-navy">Common Questions</h2>
             <div className="mt-4 space-y-3">
               {[
@@ -103,7 +106,7 @@ export default function QuotePage() {
                 </details>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

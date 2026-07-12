@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import CtaBanner from "@/components/CtaBanner";
+import Reveal from "@/components/Reveal";
 import { IMG } from "@/lib/images";
 import {
   TruckIcon,
@@ -87,12 +88,17 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-deep/80 via-transparent to-transparent" />
 
         <div className="container-site relative py-28">
-          <div className="max-w-2xl animate-fade-up">
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-gold/50 bg-brand-navy-deep/60 px-5 py-2 text-sm font-semibold text-brand-gold-light backdrop-blur-sm">
+          <div className="max-w-2xl">
+            <span
+              className="mb-6 inline-flex animate-fade-up items-center gap-2 rounded-full border border-brand-gold/50 bg-brand-navy-deep/60 px-5 py-2 text-sm font-semibold text-brand-gold-light backdrop-blur-sm"
+            >
               <span className="h-2 w-2 animate-pulse rounded-full bg-brand-gold" />
               Sugar Land, TX · Regional &amp; National Coverage
             </span>
-            <h1 className="font-display text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+            <h1
+              className="animate-fade-up font-display text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
+              style={{ animationDelay: "120ms" }}
+            >
               We Move What
               <span className="relative mx-3 inline-block text-brand-gold-light">
                 Matters
@@ -101,12 +107,15 @@ export default function HomePage() {
                 </svg>
               </span>
             </h1>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-blue-100">
+            <p
+              className="mt-8 max-w-xl animate-fade-up text-xl leading-relaxed text-blue-100"
+              style={{ animationDelay: "280ms" }}
+            >
               Freight transportation, dispatching, logistics management, and
               courier services — delivered with Texas work ethic and national
               reach.
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-10 flex animate-fade-up flex-wrap gap-4" style={{ animationDelay: "440ms" }}>
               <Link href="/quote" className="btn-primary text-lg">
                 Get a Free Quote <ArrowRightIcon />
               </Link>
@@ -116,7 +125,7 @@ export default function HomePage() {
             </div>
 
             {/* Trust chips */}
-            <div className="mt-14 flex flex-wrap gap-x-8 gap-y-4">
+            <div className="mt-14 flex animate-fade-up flex-wrap gap-x-8 gap-y-4" style={{ animationDelay: "600ms" }}>
               {["On-time performance", "24/7 dispatch support", "Fully accountable"].map((t) => (
                 <span key={t} className="flex items-center gap-2 text-sm font-semibold text-blue-100">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-gold text-brand-navy">
@@ -149,11 +158,11 @@ export default function HomePage() {
               { value: "24/7", label: "Dispatch Support" },
               { value: "4", label: "Core Services" },
               { value: "TX", label: "Proudly Sugar Land Based" },
-            ].map((s) => (
-              <div key={s.label} className="bg-white p-8 text-center">
+            ].map((s, i) => (
+              <Reveal key={s.label} delay={i * 100} direction="none" className="bg-white p-8 text-center">
                 <p className="font-display text-4xl font-extrabold text-brand-blue">{s.value}</p>
                 <p className="mt-1.5 text-sm font-medium text-slate-500">{s.label}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -162,22 +171,24 @@ export default function HomePage() {
       {/* ============ SERVICES ============ */}
       <section className="py-28">
         <div className="container-site">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <span className="section-label">What We Do</span>
-              <h2 className="heading-xl">Logistics Services You Can Count On</h2>
+          <Reveal>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-xl">
+                <span className="section-label">What We Do</span>
+                <h2 className="heading-xl">Logistics Services You Can Count On</h2>
+              </div>
+              <Link href="/services" className="btn-outline-blue shrink-0 self-start md:self-auto">
+                All Services <ArrowRightIcon />
+              </Link>
             </div>
-            <Link href="/services" className="btn-outline-blue shrink-0 self-start md:self-auto">
-              All Services <ArrowRightIcon />
-            </Link>
-          </div>
+          </Reveal>
 
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => (
+            {services.map((s, i) => (
+              <Reveal key={s.title} delay={i * 120} className="h-full">
               <Link
-                key={s.title}
                 href={s.href}
-                className="group overflow-hidden rounded-3xl bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover"
               >
                 <div className="relative h-52 overflow-hidden">
                   <Image
@@ -201,6 +212,7 @@ export default function HomePage() {
                   </span>
                 </div>
               </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -210,7 +222,7 @@ export default function HomePage() {
       <section className="bg-brand-cream py-28">
         <div className="container-site grid items-center gap-16 lg:grid-cols-2">
           {/* Photo stack */}
-          <div className="relative">
+          <Reveal direction="right" className="relative">
             <div className="relative h-[480px] overflow-hidden rounded-3xl shadow-card-hover">
               <Image
                 src={IMG.portWorker}
@@ -235,9 +247,9 @@ export default function HomePage() {
               <p className="font-display text-3xl font-extrabold text-brand-gold-light">100%</p>
               <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">Commitment to On-Time</p>
             </div>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal direction="left" delay={150}>
             <span className="section-label">Why Mable Logistics</span>
             <h2 className="heading-xl">A Partner, Not Just a Carrier</h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-500">
@@ -277,7 +289,7 @@ export default function HomePage() {
             <Link href="/about" className="btn-outline-blue mt-10">
               More About Us <ArrowRightIcon />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -292,12 +304,12 @@ export default function HomePage() {
           }}
         />
         <div className="container-site relative">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="section-label">Simple Process</span>
             <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
               From Quote to Delivered in 3 Steps
             </h2>
-          </div>
+          </Reveal>
           <div className="relative mt-16 grid gap-10 md:grid-cols-3">
             <div className="absolute left-[16%] right-[16%] top-8 hidden border-t-2 border-dashed border-white/20 md:block" />
             {[
@@ -316,36 +328,36 @@ export default function HomePage() {
                 title: "Delivered & Confirmed",
                 desc: "On schedule, with proof of delivery. No surprises, no chasing updates.",
               },
-            ].map((item) => (
-              <div key={item.step} className="relative text-center">
+            ].map((item, i) => (
+              <Reveal key={item.step} delay={i * 150} className="relative text-center">
                 <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold to-brand-gold-light font-display text-xl font-extrabold text-brand-navy shadow-lg">
                   {item.step}
                 </span>
                 <h3 className="mt-6 font-display text-xl font-bold text-white">{item.title}</h3>
                 <p className="mx-auto mt-3 max-w-xs leading-relaxed text-blue-200">{item.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
-          <div className="mt-16 text-center">
+          <Reveal delay={300} className="mt-16 text-center">
             <Link href="/quote" className="btn-primary text-lg">
               Start Your Quote <ArrowRightIcon />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ============ TESTIMONIALS ============ */}
       <section className="py-28">
         <div className="container-site">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="section-label">What Clients Say</span>
             <h2 className="heading-xl">Trusted on Every Lane</h2>
-          </div>
+          </Reveal>
           <div className="mt-14 grid gap-7 md:grid-cols-3">
-            {testimonials.map((t) => (
+            {testimonials.map((t, i) => (
+              <Reveal key={t.quote} delay={i * 130} className="h-full">
               <figure
-                key={t.quote}
-                className="flex flex-col rounded-3xl border border-slate-100 bg-white p-8 shadow-card transition-shadow hover:shadow-card-hover"
+                className="flex h-full flex-col rounded-3xl border border-slate-100 bg-white p-8 shadow-card transition-shadow hover:shadow-card-hover"
               >
                 <div className="flex gap-1 text-brand-gold">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -362,6 +374,7 @@ export default function HomePage() {
                   <p className="text-sm text-slate-400">{t.org}</p>
                 </figcaption>
               </figure>
+              </Reveal>
             ))}
           </div>
         </div>

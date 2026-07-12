@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CtaBanner from "@/components/CtaBanner";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { IMG } from "@/lib/images";
 import {
   TruckIcon,
@@ -105,7 +106,7 @@ export default function ServicesPage() {
               }`}
             >
               {/* Photo */}
-              <div className="relative">
+              <Reveal direction={i % 2 === 1 ? "left" : "right"} className="relative">
                 <div className="relative h-[380px] overflow-hidden rounded-3xl shadow-card-hover">
                   <Image
                     src={s.img}
@@ -124,10 +125,10 @@ export default function ServicesPage() {
                     i % 2 === 1 ? "-right-5" : "-left-5"
                   }`}
                 />
-              </div>
+              </Reveal>
 
               {/* Copy */}
-              <div>
+              <Reveal delay={150}>
                 <span className="section-label">{`0${i + 1}`}</span>
                 <h2 className="heading-lg">{s.title}</h2>
                 <p className="mt-2 font-semibold text-brand-gold">{s.tagline}</p>
@@ -145,7 +146,7 @@ export default function ServicesPage() {
                 <Link href="/quote" className="btn-outline-blue mt-8">
                   Get a Quote <ArrowRightIcon />
                 </Link>
-              </div>
+              </Reveal>
             </div>
           ))}
         </div>
@@ -154,30 +155,32 @@ export default function ServicesPage() {
       {/* Coverage */}
       <section className="bg-brand-cream py-24">
         <div className="container-site text-center">
-          <span className="section-label">Coverage</span>
-          <h2 className="heading-lg">Regional Roots. National Reach.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-500">
-            Headquartered in Sugar Land, Texas, we run regional lanes across the
-            Gulf Coast and Texas Triangle — and move freight coast to coast
-            through our national network.
-          </p>
+          <Reveal>
+            <span className="section-label">Coverage</span>
+            <h2 className="heading-lg">Regional Roots. National Reach.</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-500">
+              Headquartered in Sugar Land, Texas, we run regional lanes across the
+              Gulf Coast and Texas Triangle — and move freight coast to coast
+              through our national network.
+            </p>
+          </Reveal>
           <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
-            <div className="rounded-3xl bg-white p-9 text-left shadow-card">
+            <Reveal delay={100} className="rounded-3xl bg-white p-9 text-left shadow-card">
               <p className="font-display text-5xl font-extrabold text-brand-blue/15">01</p>
               <h3 className="mt-2 font-display text-xl font-bold text-brand-navy">Regional</h3>
               <p className="mt-2 text-slate-500">
                 Texas, Gulf Coast, and surrounding states — fast turnarounds on
                 the lanes we know best.
               </p>
-            </div>
-            <div className="rounded-3xl bg-white p-9 text-left shadow-card">
+            </Reveal>
+            <Reveal delay={220} className="rounded-3xl bg-white p-9 text-left shadow-card">
               <p className="font-display text-5xl font-extrabold text-brand-gold/25">02</p>
               <h3 className="mt-2 font-display text-xl font-bold text-brand-navy">National</h3>
               <p className="mt-2 text-slate-500">
                 Coast-to-coast freight coverage across the continental United
                 States.
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
