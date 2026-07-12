@@ -47,8 +47,8 @@ const services = [
       "Broker and shipper communication",
       "Documentation and paperwork support",
     ],
-    img: IMG.meeting,
-    alt: "Dispatch team coordinating freight operations",
+    img: IMG.dispatch,
+    alt: "Warehouse stocked with palletized freight",
   },
   {
     id: "logistics",
@@ -89,8 +89,8 @@ export default function ServicesPage() {
         label="Our Services"
         title="Complete Logistics, One Partner"
         subtitle="Four services that cover the full journey of your freight — from dispatch to doorstep, regionally and nationally."
-        image={IMG.warehouse}
-        imageAlt="Warehouse operations"
+        image={IMG.portWorker}
+        imageAlt="Logistics operations at a container yard"
       />
 
       {/* Service sections */}

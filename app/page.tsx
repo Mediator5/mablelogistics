@@ -28,8 +28,8 @@ const services = [
     title: "Dispatching",
     desc: "Professional dispatch support that keeps drivers loaded, routes optimized, and paperwork handled.",
     href: "/services#dispatching",
-    img: IMG.meeting,
-    alt: "Dispatch team coordinating loads",
+    img: IMG.dispatch,
+    alt: "Warehouse stocked with palletized freight",
   },
   {
     icon: NetworkIcon,
